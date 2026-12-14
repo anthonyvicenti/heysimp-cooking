@@ -1,0 +1,11 @@
+{
+  "name": "heysimp-cooking",
+  "version": "1.0.0",
+  "description": "Standalone HeySimp activity module: Cooking together (Whisk and fold).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "pack": "node scripts/pack.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
