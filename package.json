@@ -1,11 +1,19 @@
 {
   "name": "heysimp-cooking",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Standalone HeySimp activity module: Cooking together (Whisk and fold).",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "scripts": {
+    "check": "heysimp-module check .",
+    "replay": "heysimp-module replay .",
     "pack": "node scripts/pack.mjs",
     "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@heysimp/module-sdk": "github:anthonyvicenti/heysimp-module-sdk#v1.1.0"
   }
 }

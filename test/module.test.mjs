@@ -2,16 +2,22 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { packModule, replayModule, validateModule } from '@heysimp/module-sdk';
 
-test('module.json validates and packs deterministically to dist/cooking.heymod', () => {
+test('module.json passes host-parity validation, scripted replays, and packs deterministically', () => {
   execFileSync(process.execPath, ['scripts/pack.mjs']);
-  const doc = JSON.parse(readFileSync('module.json', 'utf8'));
-  const packed = JSON.parse(readFileSync('dist/cooking.heymod', 'utf8'));
-  assert.equal(doc.format, 'heysimp.module');
-  assert.equal(doc.version, 2);
-  assert.equal(packed.publisherId, 'example.kitchen');
-  assert.equal(packed.moduleId, 'cooking');
-  assert.equal(packed.edition, '1.0.0');
-  assert.equal(packed.recipe.rules.length, 1);
-  assert.equal(packed.examples.length, 1);
+  const raw = readFileSync('module.json');
+  const validated = validateModule(raw);
+  assert.equal(validated.qualifiedId, 'example.kitchen.cooking');
+  assert.equal(validated.document.edition, '1.0.1');
+
+  const trace = replayModule(validated);
+  assert.equal(trace.length, 5);
+  for (const step of trace) {
+    assert.equal(step.ok, true, `examples[${step.example}].steps[${step.step}]: ${step.reason}`);
+  }
+  assert.deepEqual(trace[3].matched, ['start-folding']);
+
+  const packed = packModule(raw);
+  assert.deepEqual(readFileSync('dist/cooking.heymod'), packed.bytes);
 });
