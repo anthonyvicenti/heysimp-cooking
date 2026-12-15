@@ -8,15 +8,16 @@ test('module.json passes host-parity validation, scripted replays, and packs det
   execFileSync(process.execPath, ['scripts/pack.mjs']);
   const raw = readFileSync('module.json');
   const validated = validateModule(raw);
-  assert.equal(validated.qualifiedId, 'example.kitchen.cooking');
-  assert.equal(validated.document.edition, '1.0.1');
+  assert.equal(validated.qualifiedId, 'heysimp.official.cooking');
+  assert.equal(validated.document.edition, '2.0.0');
 
   const trace = replayModule(validated);
-  assert.equal(trace.length, 5);
+  assert.equal(trace.length, 8);
   for (const step of trace) {
     assert.equal(step.ok, true, `examples[${step.example}].steps[${step.step}]: ${step.reason}`);
   }
   assert.deepEqual(trace[3].matched, ['start-folding']);
+  assert.deepEqual(trace[6].matched, ['ready-to-pour']);
 
   const packed = packModule(raw);
   assert.deepEqual(readFileSync('dist/cooking.heymod'), packed.bytes);

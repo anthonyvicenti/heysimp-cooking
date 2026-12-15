@@ -1,6 +1,6 @@
 # HeySimp Cooking Module (`heysimp-cooking`)
 
-A standalone **HeySimp** activity module for watching a baking/cooking tutorial together (`example.kitchen.cooking`).
+A standalone **HeySimp** activity module for watching a baking/cooking tutorial together (`heysimp.official.cooking`).
 
 This repository is also the minimal reference example of a pure declarative `.heymod` module (zero custom code — just `module.json`, replay verification, and automated GitHub Releases).
 
